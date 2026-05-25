@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContactForm — Обратная связь</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="form-page" data-page="contact">
+    <h1>Форма обратной связи</h1>
+    <p class="form-page__subtitle">Стенд для ЛР-4 (Page Object)</p>
+
+    <form id="contact-form" class="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Имя <span class="required">*</span></label>
+        <input type="text" id="name" name="name" placeholder="Иван Иванов" />
+        <span id="error-name" class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" placeholder="user@example.com" />
+        <span id="error-email" class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" />
+        <span id="error-phone" class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field">
+        <label for="message">Сообщение <span class="required">*</span></label>
+        <textarea id="message" name="message" rows="4" placeholder="Текст сообщения (мин. 10 символов)"></textarea>
+        <span id="error-message" class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field field--checkbox">
+        <label>
+          <input type="checkbox" id="agree" name="agree" />
+          Согласен на обработку персональных данных <span class="required">*</span>
+        </label>
+        <span id="error-agree" class="field__error" role="alert"></span>
+      </div>
+
+      <button type="submit" id="btn-submit" name="submit">Отправить</button>
+    </form>
+
+    <div id="success-message" class="success-message" role="status" hidden>
+      <h2>Спасибо!</h2>
+      <p>Ваше сообщение успешно отправлено. Мы свяжемся с вами в ближайшее время.</p>
+    </div>
+  </main>
+
+  <script src="form.js"></script>
+</body>
+</html>

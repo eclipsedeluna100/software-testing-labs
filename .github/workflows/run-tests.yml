@@ -1,0 +1,59 @@
+# Lab 9: run pytest autotests from previous labs on every push/PR
+name: Run tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  CI: true
+  GITHUB_ACTIONS: true
+
+jobs:
+  pytest:
+    name: pytest (unit, API, UI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            lab05-rest-api/requirements.txt
+            lab06-unit-tests/requirements.txt
+            lab03-selenium-autotests/requirements.txt
+            lab04-page-object/requirements.txt
+
+      - name: Set up Chrome for Selenium
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r lab06-unit-tests/requirements.txt
+          pip install -r lab05-rest-api/requirements.txt
+          pip install -r lab03-selenium-autotests/requirements.txt
+          pip install -r lab04-page-object/requirements.txt
+
+      - name: Lab 6 — unit tests
+        run: pytest lab06-unit-tests/tests -v --tb=short
+
+      - name: Lab 5 — REST API tests
+        run: pytest lab05-rest-api/tests -v --tb=short
+
+      - name: Lab 3 — Selenium UI tests
+        working-directory: lab03-selenium-autotests
+        run: pytest tests -v --tb=short
+
+      - name: Lab 4 — Page Object UI tests
+        working-directory: lab04-page-object
+        run: pytest tests -v --tb=short

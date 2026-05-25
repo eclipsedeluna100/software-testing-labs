@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuthStand — Вход</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="auth" data-page="login">
+    <h1>AuthStand</h1>
+    <p class="auth__subtitle">Стенд для ЛР-3 (Selenium)</p>
+
+    <form id="login-form" class="auth__form" novalidate>
+      <label for="username">Логин</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        autocomplete="username"
+        placeholder="admin"
+        required
+      />
+
+      <label for="password">Пароль</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        required
+      />
+
+      <p id="error-msg" class="auth__error" role="alert" hidden></p>
+
+      <button type="submit" id="btn-login" name="login">Войти</button>
+    </form>
+
+    <p class="auth__hint">Тестовые данные: <code>admin</code> / <code>secret123</code></p>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

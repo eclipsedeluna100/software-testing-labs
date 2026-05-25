@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuthStand — Личный кабинет</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="dashboard" data-page="dashboard">
+    <header class="dashboard__header">
+      <h1>Личный кабинет</h1>
+      <button type="button" id="logout-btn" name="logout" class="btn-logout">
+        Logout
+      </button>
+    </header>
+    <p id="welcome-msg" class="dashboard__welcome">Добро пожаловать, <span id="user-display">admin</span>!</p>
+    <p class="dashboard__info">Вы успешно вошли в систему. Элемент <strong>#logout-btn</strong> используется в автотесте.</p>
+  </main>
+</body>
+</html>

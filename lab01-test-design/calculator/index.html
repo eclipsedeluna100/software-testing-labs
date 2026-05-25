@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimpleCalc — Калькулятор</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calculator" aria-label="Калькулятор SimpleCalc">
+    <header class="calculator__header">
+      <h1>SimpleCalc</h1>
+      <p class="calculator__version">v1.0 — объект тестирования</p>
+    </header>
+
+    <output id="display" class="calculator__display" for="calc-keys" aria-live="polite">0</output>
+
+    <div id="calc-keys" class="calculator__keys" role="group" aria-label="Клавиши калькулятора">
+      <button type="button" class="key key--func" data-action="clear" aria-label="Полная очистка">C</button>
+      <button type="button" class="key key--func" data-action="clear-entry" aria-label="Удалить последний символ">CE</button>
+      <button type="button" class="key key--op" data-action="operator" data-value="/" aria-label="Деление">÷</button>
+      <button type="button" class="key key--op" data-action="operator" data-value="*" aria-label="Умножение">×</button>
+
+      <button type="button" class="key" data-action="digit" data-value="7">7</button>
+      <button type="button" class="key" data-action="digit" data-value="8">8</button>
+      <button type="button" class="key" data-action="digit" data-value="9">9</button>
+      <button type="button" class="key key--op" data-action="operator" data-value="-" aria-label="Вычитание">−</button>
+
+      <button type="button" class="key" data-action="digit" data-value="4">4</button>
+      <button type="button" class="key" data-action="digit" data-value="5">5</button>
+      <button type="button" class="key" data-action="digit" data-value="6">6</button>
+      <button type="button" class="key key--op" data-action="operator" data-value="+" aria-label="Сложение">+</button>
+
+      <button type="button" class="key" data-action="digit" data-value="1">1</button>
+      <button type="button" class="key" data-action="digit" data-value="2">2</button>
+      <button type="button" class="key" data-action="digit" data-value="3">3</button>
+      <button type="button" class="key key--eq" data-action="equals" rowspan="2" aria-label="Равно">=</button>
+
+      <button type="button" class="key key--wide" data-action="digit" data-value="0">0</button>
+      <button type="button" class="key" data-action="decimal" data-value=".">.</button>
+    </div>
+  </main>
+  <script src="calculator.js"></script>
+</body>
+</html>

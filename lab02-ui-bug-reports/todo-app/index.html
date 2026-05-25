@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Todo List (объект тестирования ЛР-2)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1>TaskFlow</h1>
+      <p class="app__subtitle">Список задач v1.0 — ЛР-2 (содержит дефекты)</p>
+    </header>
+
+    <section class="add-task" aria-label="Добавление задачи">
+      <input
+        type="text"
+        id="task-input"
+        class="add-task__input"
+        placeholder="Новая задача..."
+        maxlength="100"
+        aria-label="Название задачи"
+      />
+      <select id="task-priority" class="add-task__priority" aria-label="Приоритет">
+        <option value="low">Низкий</option>
+        <option value="medium" selected>Средний</option>
+        <option value="high">Высокий</option>
+      </select>
+      <button type="button" id="btn-add" class="btn btn--primary">Добавить</button>
+    </section>
+
+    <section class="toolbar" aria-label="Панель инструментов">
+      <input
+        type="search"
+        id="search-input"
+        class="toolbar__search"
+        placeholder="Поиск задач..."
+        aria-label="Поиск"
+      />
+      <div class="toolbar__filters" role="tablist" aria-label="Фильтры">
+        <button type="button" class="filter-btn filter-btn--active" data-filter="all">Все</button>
+        <button type="button" class="filter-btn" data-filter="active">Активные</button>
+        <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
+      </div>
+    </section>
+
+    <p id="task-counter" class="counter" aria-live="polite">Активных задач: 0</p>
+
+    <ul id="task-list" class="task-list" aria-label="Список задач"></ul>
+
+    <footer class="app__footer">
+      <button type="button" id="btn-clear-completed" class="btn btn--secondary">
+        Очистить выполненные
+      </button>
+    </footer>
+  </div>
+
+  <template id="task-template">
+    <li class="task-item" data-id="">
+      <input type="checkbox" class="task-item__checkbox" aria-label="Отметить выполненной" />
+      <span class="task-item__text"></span>
+      <span class="task-item__priority-badge"></span>
+      <button type="button" class="task-item__edit btn-icon" title="Редактировать" aria-label="Редактировать">✎</button>
+      <button type="button" class="task-item__delete btn-icon" title="Удалить" aria-label="Удалить">✕</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
